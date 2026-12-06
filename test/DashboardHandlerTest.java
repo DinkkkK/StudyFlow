@@ -63,7 +63,53 @@ class DashboardHandlerTest {
         String capturedOutput = output.toString();
         assertTrue(capturedOutput.contains("Assignment for: Math"));
         assertTrue(capturedOutput.contains("ass1 | 1/2/3 | 4/5/6"));
+    }
 
+    //3
+    @Test
+    void DashboardHandler_removeAssignment() {
+
+        Subject subject = new Subject("Math", "Math503", 15);
+        Assignment assignment1 = new Assignment("ass1","1/2/3","4/5/6");
+        Assignment assignment2 = new Assignment("ass2","1/2/3","4/5/6");
+        Scanner testScanner = new Scanner("3\nMath\nass1");
+        MenuController input = new MenuController(testScanner);
+        SubjectOperator operator = new SubjectOperator();
+        DisplayHandler displayHandler = new DisplayHandler(operator);
+        DashboardHandler dashboardHandler = new DashboardHandler(input, operator, displayHandler);
+
+        operator.addSubject(subject);
+        subject.addAssignment(assignment1);
+        subject.addAssignment(assignment2);
+        dashboardHandler.handleDashboard();
+
+        Assignment checker1 = subject.findAssignment("ass1");
+        Assignment checker2 = subject.findAssignment("ass2");
+
+        assertNull(checker1);
+        assertNotNull(checker2);
+
+    }
+
+    //4
+    @Test
+    void DashboardHandler_changeAssignment() {
+
+        Subject subject = new Subject("Math", "Math503", 15);
+        Assignment assignment = new Assignment("ass1", "1/2/3", "4/5/6");
+        Scanner testScanner = new Scanner("4\nMath\nass1\nass2\n7/8/9\n10/11/12");
+        MenuController input = new MenuController(testScanner);
+        SubjectOperator operator = new SubjectOperator();
+        DisplayHandler displayHandler = new DisplayHandler(operator);
+        DashboardHandler dashboardHandler = new DashboardHandler(input, operator, displayHandler);
+
+        operator.addSubject(subject);
+        subject.addAssignment(assignment);
+        dashboardHandler.handleDashboard();
+
+        assertEquals("ass2",assignment.getTitle());
+        assertEquals("7/8/9",assignment.getGivenDate());
+        assertEquals("10/11/12",assignment.getDueDate());
 
     }
 }

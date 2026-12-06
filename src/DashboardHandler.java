@@ -167,7 +167,7 @@ public class DashboardHandler {
     private Subject selectSubject() {
 
         displayHandlers.displaySubjects();
-        
+
         String chosenSubject = input.getString();
 
         if (chosenSubject.equals("~")) {
@@ -213,6 +213,7 @@ public class DashboardHandler {
        }
 
         return foundAssignment;
+
     }
 }
 
