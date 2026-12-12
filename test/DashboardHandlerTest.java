@@ -110,6 +110,5 @@ class DashboardHandlerTest {
         assertEquals("ass2",assignment.getTitle());
         assertEquals("7/8/9",assignment.getGivenDate());
         assertEquals("10/11/12",assignment.getDueDate());
-
     }
 }
